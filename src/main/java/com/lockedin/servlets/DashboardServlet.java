@@ -60,6 +60,25 @@ public class DashboardServlet extends HttpServlet {
             Integer jobSeekerId = SessionUtil.getJobSeekerId(
                     email);
 
+            if (profile != null && "recruiter".equals(profile.get("role"))) {
+                int recruiterId = (Integer) profile.get("user_id");
+                java.util.List<java.util.Map<String, Object>> recruiterJobs =
+                        dashboardDAO.getRecruiterJobs(recruiterId);
+                request.setAttribute("recruiterJobs", recruiterJobs);
+
+                Integer selectedJobId = parseId(request.getParameter("job_id"));
+                if (selectedJobId == null && !recruiterJobs.isEmpty()) {
+                    selectedJobId = (Integer) recruiterJobs.get(0).get("job_id");
+                }
+
+                if (selectedJobId != null) {
+                    request.setAttribute("selectedJobId", selectedJobId);
+                    request.setAttribute("recruiterApplications",
+                            dashboardDAO.getRecruiterApplications(
+                                    recruiterId, selectedJobId));
+                }
+            }
+
             if (jobSeekerId != null) {
                 request.setAttribute(
                         "savedJobs",
@@ -79,5 +98,57 @@ public class DashboardServlet extends HttpServlet {
         request.getRequestDispatcher(
                 "/WEB-INF/views/dashboard.jsp"
         ).forward(request, response);
+    }
+
+    @Override
+    protected void doPost(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
+
+        String email = SessionUtil.getEmail(request);
+        if (email == null) {
+            response.sendRedirect(request.getContextPath() + "/login");
+            return;
+        }
+
+        try {
+            java.util.Map<String, Object> profile =
+                    profileDAO.findProfileByEmail(email);
+            if (profile == null || !"recruiter".equals(profile.get("role"))) {
+                response.sendError(HttpServletResponse.SC_FORBIDDEN);
+                return;
+            }
+
+            Integer applicationId = parseId(request.getParameter("application_id"));
+            Integer jobId = parseId(request.getParameter("job_id"));
+            String status = request.getParameter("status");
+
+            if (applicationId == null || jobId == null || status == null) {
+                response.sendError(HttpServletResponse.SC_BAD_REQUEST);
+                return;
+            }
+
+            boolean updated = dashboardDAO.updateApplicationStatus(
+                    (Integer) profile.get("user_id"), applicationId, status);
+            if (!updated) {
+                response.sendError(HttpServletResponse.SC_NOT_FOUND);
+                return;
+            }
+
+            SessionUtil.setFlash(request, "Application status updated.", false);
+            response.sendRedirect(request.getContextPath()
+                    + "/dashboard?job_id=" + jobId);
+        } catch (IllegalArgumentException e) {
+            response.sendError(HttpServletResponse.SC_BAD_REQUEST, e.getMessage());
+        } catch (SQLException e) {
+            throw new ServletException("Unable to update application status.", e);
+        }
+    }
+
+    private Integer parseId(String value) {
+        try {
+            return value == null ? null : Integer.valueOf(value);
+        } catch (NumberFormatException e) {
+            return null;
+        }
     }
 }

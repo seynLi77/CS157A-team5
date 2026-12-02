@@ -62,6 +62,32 @@
 .row-actions { display: flex; align-items: center; gap: 8px; justify-content: flex-end; }
 .inline-form { display: inline-flex; margin: 0; gap: 6px; }
 
+.dashboard-job-picker {
+  display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+  margin: 0 0 20px;
+}
+.dashboard-job-picker label { color: var(--text-secondary); font-size: 14px; }
+.dashboard-job-picker select, .application-status-select {
+  box-sizing: border-box; background: rgba(5, 16, 31, .82);
+  color: var(--text); border: 1px solid rgba(112, 181, 249, .28);
+  border-radius: 8px; padding: 11px 13px; font: inherit; font-size: 14px;
+  transition: border-color .15s, box-shadow .15s;
+}
+.dashboard-job-picker select:focus, .application-status-select:focus {
+  outline: none; border-color: var(--blue-light);
+  box-shadow: 0 0 0 3px rgba(112, 181, 249, .13);
+}
+.dashboard-job-picker select { min-width: 280px; }
+.recruiter-applications-table { min-width: 920px; }
+.recruiter-applications-table td { vertical-align: top; }
+.table-secondary { color: var(--text-secondary); font-size: 12.5px; }
+.application-message { margin-top: 8px; color: var(--text-secondary); font-size: 13px; }
+.application-message summary { cursor: pointer; color: var(--blue-light); }
+.application-message p { max-width: 260px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.application-actions { min-width: 190px; }
+.application-actions form { display: flex; align-items: center; gap: 6px; margin-bottom: 8px; }
+.application-actions .btn { white-space: nowrap; }
+
 .priority-select {
   background: var(--bg-elevated); color: var(--text);
   border: 1.5px solid var(--border); border-radius: 16px;

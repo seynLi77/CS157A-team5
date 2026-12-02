@@ -11,6 +11,9 @@ List<Map<String,Object>> invitations =
 
 List<Map<String,Object>> applicants =
     (List<Map<String,Object>>) request.getAttribute("applicants");
+
+String selectedApplicationId =
+    (String) request.getAttribute("selectedApplicationId");
 %>
 <!DOCTYPE html>
 <html lang="en">
@@ -120,7 +123,8 @@ List<Map<String,Object>> applicants =
                         required>
 
                     <% for (Map<String,Object> a : applicants) { %>
-                        <option value="<%=HtmlUtil.escape(a.get("application_id"))%>">
+                        <option value="<%=HtmlUtil.escape(a.get("application_id"))%>"
+                                <%=String.valueOf(a.get("application_id")).equals(selectedApplicationId) ? "selected" : ""%>>
                             <%=HtmlUtil.escape(a.get("first_name"))%>
                             <%=HtmlUtil.escape(a.get("last_name"))%>
                             —

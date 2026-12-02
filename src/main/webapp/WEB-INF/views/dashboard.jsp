@@ -20,6 +20,12 @@
     String firstName = (String) request.getAttribute("firstName");
     String userRole = (String) request.getAttribute("userRole");
 
+    List<Map<String, Object>> recruiterJobs =
+            (List<Map<String, Object>>) request.getAttribute("recruiterJobs");
+    List<Map<String, Object>> recruiterApplications =
+            (List<Map<String, Object>>) request.getAttribute("recruiterApplications");
+    Object selectedJobId = request.getAttribute("selectedJobId");
+
     String ctx = request.getContextPath();
 %>
 
@@ -38,7 +44,7 @@
           href="<%= request.getContextPath() %>/css/home.css">
 
     <link rel="stylesheet"
-          href="<%= request.getContextPath() %>/css/jobs.css">
+          href="<%= request.getContextPath() %>/css/jobs.css?v=6">
 
     <style>
         .dashboard-tabs {
@@ -65,6 +71,45 @@
 
         .dashboard-tab-panel[hidden] {
             display: none;
+        }
+
+        /* Recruiter controls use the same field treatment as recruiter-jobs.jsp. */
+        .recruiter-dashboard-page .dashboard-job-picker {
+            display: grid;
+            grid-template-columns: minmax(0, 520px);
+            gap: 8px;
+            margin: 0 0 26px;
+        }
+
+        .recruiter-dashboard-page .dashboard-job-picker label {
+            color: var(--text);
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .recruiter-dashboard-page .dashboard-job-picker select {
+            box-sizing: border-box;
+            width: 100%;
+            padding: 11px 13px;
+            background: rgba(5, 16, 31, .82);
+            color: var(--text);
+            border: 1px solid rgba(112, 181, 249, .28);
+            border-radius: 8px;
+            font: inherit;
+            font-size: 14px;
+            outline: none;
+            transition: border-color .15s, box-shadow .15s;
+        }
+
+        .recruiter-dashboard-page .dashboard-job-picker select:focus {
+            border-color: var(--blue-light);
+            box-shadow: 0 0 0 3px rgba(112, 181, 249, .13);
+        }
+
+        @media (max-width: 600px) {
+            .recruiter-dashboard-page .dashboard-job-picker {
+                grid-template-columns: 1fr;
+            }
         }
     </style>
 </head>
@@ -129,10 +174,12 @@
 
 
         <div class="nav-actions">
-            <a class="btn btn-ghost"
-               href="<%=request.getContextPath()%>/interviews">
-                Interviews
-            </a>
+            <% if (!"recruiter".equals(userRole)) { %>
+                <a class="btn btn-ghost"
+                   href="<%=request.getContextPath()%>/interviews">
+                    Interviews
+                </a>
+            <% } %>
 
             <% if (savedJobs != null) { %>
             <a href="<%= request.getContextPath() %>/jobs"
@@ -165,7 +212,125 @@
 </nav>
 
 
-<% if (savedJobs != null) { %>
+<% if ("recruiter".equals(userRole)) { %>
+
+<main class="page recruiter-dashboard-page">
+    <div class="wrap">
+        <h1 class="page-title">
+            <%= firstName == null || firstName.trim().isEmpty()
+                    ? "Your dashboard"
+                    : HtmlUtil.escape(firstName) + "'s dashboard" %>
+        </h1>
+
+        <% if (request.getAttribute("flashSuccess") != null) { %>
+            <div class="flash flash-success">
+                <%= HtmlUtil.escape(request.getAttribute("flashSuccess")) %>
+            </div>
+        <% } %>
+
+        <% if (request.getAttribute("flashError") != null) { %>
+            <div class="flash flash-error">
+                <%= HtmlUtil.escape(request.getAttribute("flashError")) %>
+            </div>
+        <% } %>
+
+        <h2 class="section-title">Applications</h2>
+
+        <% if (recruiterJobs == null || recruiterJobs.isEmpty()) { %>
+            <p class="empty">
+                You have not posted any jobs yet.
+                <a class="inline-link" href="<%= ctx %>/recruiter-jobs">Post a job</a>
+            </p>
+        <% } else { %>
+            <form method="get" action="<%= ctx %>/dashboard" class="dashboard-job-picker">
+                <label for="dashboard-job">Select a job posting</label>
+                <select id="dashboard-job" name="job_id" onchange="this.form.submit()">
+                    <% for (Map<String, Object> job : recruiterJobs) { %>
+                        <option value="<%= job.get("job_id") %>"
+                                <%= String.valueOf(job.get("job_id")).equals(String.valueOf(selectedJobId)) ? "selected" : "" %>>
+                            <%= HtmlUtil.escape(job.get("job_name")) %>
+                            (<%= HtmlUtil.escape(job.get("job_status")) %>)
+                        </option>
+                    <% } %>
+                </select>
+                <noscript><button class="btn btn-ghost btn-small" type="submit">View applications</button></noscript>
+            </form>
+
+            <% if (recruiterApplications == null || recruiterApplications.isEmpty()) { %>
+                <p class="empty">No applications have been received for this job yet.</p>
+            <% } else { %>
+                <div class="table-scroll">
+                    <table class="data-table recruiter-applications-table">
+                        <thead>
+                            <tr>
+                                <th>Applicant</th>
+                                <th>Contact</th>
+                                <th>Location</th>
+                                <th>Application</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                        <% for (Map<String, Object> recruiterApplication : recruiterApplications) {
+                               String applicationStatus = (String) recruiterApplication.get("status");
+                               String displayedStatus = "Submitted".equals(applicationStatus)
+                                       ? "Under Review" : applicationStatus;
+                        %>
+                            <tr>
+                                <td>
+                                        <strong><%= HtmlUtil.escape(recruiterApplication.get("first_name")) %>
+                                        <%= HtmlUtil.escape(recruiterApplication.get("last_name")) %></strong>
+                                    <br><span class="table-secondary">
+                                        Applied <%= HtmlUtil.escape(recruiterApplication.get("submission_date")) %>
+                                    </span>
+                                </td>
+                                <td>
+                                    <%= HtmlUtil.escape(recruiterApplication.get("email")) %>
+                                    <% if (recruiterApplication.get("resume_link") != null
+                                            && !String.valueOf(recruiterApplication.get("resume_link")).trim().isEmpty()) { %>
+                                        <br><a class="inline-link" href="<%= ctx %>/resume?application_id=<%= recruiterApplication.get("application_id") %>">Resume</a>
+                                    <% } %>
+                                </td>
+                                <td><%= HtmlUtil.escape(recruiterApplication.get("location")) %></td>
+                                <td>
+                                    <span class="pill pill-status"><%= HtmlUtil.escape(displayedStatus) %></span>
+                                    <% if (recruiterApplication.get("message") != null
+                                            && !String.valueOf(recruiterApplication.get("message")).trim().isEmpty()) { %>
+                                        <details class="application-message">
+                                            <summary>View message</summary>
+                                            <p><%= HtmlUtil.escape(recruiterApplication.get("message")) %></p>
+                                        </details>
+                                    <% } %>
+                                </td>
+                                <td class="application-actions">
+                                    <form method="post" action="<%= ctx %>/dashboard">
+                                        <input type="hidden" name="application_id" value="<%= recruiterApplication.get("application_id") %>">
+                                        <input type="hidden" name="job_id" value="<%= selectedJobId %>">
+                                        <select name="status" class="application-status-select" aria-label="Application status">
+                                            <option value="Under Review" <%= "Under Review".equals(displayedStatus) ? "selected" : "" %>>Under Review</option>
+                                            <option value="Rejected" <%= "Rejected".equals(displayedStatus) ? "selected" : "" %>>Rejected</option>
+                                            <option value="Waitlisted" <%= "Waitlisted".equals(displayedStatus) ? "selected" : "" %>>Waitlisted</option>
+                                        </select>
+                                        <button class="btn btn-ghost btn-small" type="submit">Update</button>
+                                    </form>
+                                    <% if (!"Rejected".equals(displayedStatus)) { %>
+                                        <a class="btn btn-primary btn-small"
+                                           href="<%= ctx %>/interviews?application_id=<%= recruiterApplication.get("application_id") %>">
+                                            Send interview
+                                        </a>
+                                    <% } %>
+                                </td>
+                            </tr>
+                        <% } %>
+                        </tbody>
+                    </table>
+                </div>
+            <% } %>
+        <% } %>
+    </div>
+</main>
+
+<% } else if (savedJobs != null) { %>
 
 <main class="page">
 
