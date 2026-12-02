@@ -103,13 +103,6 @@ public class SignupDAO {
                             industry
                     );
 
-                } else if ("admin".equals(role)) {
-
-                    insertAdmin(
-                            connection,
-                            userId
-                    );
-
                 } else {
 
                     connection.rollback();
@@ -202,24 +195,6 @@ public class SignupDAO {
             statement.setInt(1, userId);
             statement.setString(2, company);
             statement.setString(3, industry);
-
-            statement.executeUpdate();
-        }
-    }
-
-    private void insertAdmin(
-            Connection connection,
-            int userId)
-            throws SQLException {
-
-        String sql =
-                "INSERT INTO admin (user_id) " +
-                "VALUES (?)";
-
-        try (PreparedStatement statement =
-                     connection.prepareStatement(sql)) {
-
-            statement.setInt(1, userId);
 
             statement.executeUpdate();
         }
