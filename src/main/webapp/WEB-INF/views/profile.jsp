@@ -499,23 +499,6 @@
                 <% } %>
 
 
-                <% if ("admin".equals(role)) { %>
-
-                    <div class="form-section">
-
-                        <h2>
-                            Administrator Information
-                        </h2>
-
-                        <p>
-                            Administrator profile information is managed
-                            by the system.
-                        </p>
-
-                    </div>
-
-                <% } %>
-
 
                 <button type="submit"
                         class="save-button">

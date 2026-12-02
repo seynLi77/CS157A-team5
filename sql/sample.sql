@@ -1,5 +1,5 @@
 -- LockedIn database schema and sample data
--- Author: Elaine and Jumana
+-- Author: Elaine, Jumana and Gianna
 
 CREATE DATABASE IF NOT EXISTS lockedin_db;
 
@@ -16,15 +16,6 @@ CREATE TABLE IF NOT EXISTS `user` (
     last_name VARCHAR(50) NOT NULL,
     email VARCHAR(255) NOT NULL UNIQUE,
     password VARCHAR(255) NOT NULL
-) ENGINE = InnoDB;
-
-
-CREATE TABLE IF NOT EXISTS admin (
-    user_id INT PRIMARY KEY,
-
-    FOREIGN KEY (user_id)
-        REFERENCES `user`(user_id)
-        ON DELETE CASCADE
 ) ENGINE = InnoDB;
 
 
@@ -59,6 +50,7 @@ CREATE TABLE IF NOT EXISTS job_seeker (
 CREATE TABLE IF NOT EXISTS job_posting (
     job_id INT PRIMARY KEY AUTO_INCREMENT,
     recruiter_id INT NOT NULL,
+    job_status VARCHAR(10) NOT NULL DEFAULT 'open',
     is_open BOOLEAN NOT NULL DEFAULT TRUE,
     description TEXT NOT NULL,
     job_name VARCHAR(150) NOT NULL,
@@ -213,38 +205,7 @@ VALUES
     (107, 'Charlotte', 'Thompson', 'charlotte.thompson@example.com', 'DemoPass_107'),
     (108, 'Alexander', 'Moore', 'alexander.moore@example.com', 'DemoPass_108'),
     (109, 'Amelia', 'Young', 'amelia.young@example.com', 'DemoPass_109'),
-    (110, 'Michael', 'King', 'michael.king@example.com', 'DemoPass_110'),
-
-    (201, 'Grace', 'Hall', 'grace.hall@example.com', 'DemoPass_201'),
-    (202, 'Jack', 'Allen', 'jack.allen@example.com', 'DemoPass_202'),
-    (203, 'Lily', 'Wright', 'lily.wright@example.com', 'DemoPass_203'),
-    (204, 'William', 'Scott', 'william.scott@example.com', 'DemoPass_204'),
-    (205, 'Chloe', 'Green', 'chloe.green@example.com', 'DemoPass_205'),
-    (206, 'Daniel', 'Baker', 'daniel.baker@example.com', 'DemoPass_206'),
-    (207, 'Ella', 'Adams', 'ella.adams@example.com', 'DemoPass_207'),
-    (208, 'Matthew', 'Nelson', 'matthew.nelson@example.com', 'DemoPass_208'),
-    (209, 'Harper', 'Carter', 'harper.carter@example.com', 'DemoPass_209'),
-    (210, 'Sebastian', 'Mitchell', 'sebastian.mitchell@example.com', 'DemoPass_210');
-
-
--- =========================
--- Sample admins
--- =========================
-
-INSERT INTO admin
-    (user_id)
-VALUES
-    (201),
-    (202),
-    (203),
-    (204),
-    (205),
-    (206),
-    (207),
-    (208),
-    (209),
-    (210);
-
+    (110, 'Michael', 'King', 'michael.king@example.com', 'DemoPass_110');
 
 -- =========================
 -- Sample recruiters
@@ -377,64 +338,64 @@ VALUES
 -- =========================
 
 INSERT INTO job_posting
-    (job_id, recruiter_id, is_open, description, job_name,
+    (job_id, recruiter_id, job_status, is_open, description, job_name,
      job_type, job_location, salary, post_date, deadline)
 VALUES
-    (1001, 1, TRUE,
+    (1001, 1, 'open', TRUE,
      'Develop and maintain web applications.',
      'Junior Software Engineer',
      'Full-time', 'San Jose, CA', 92000.00,
      '2026-09-01', '2026-10-15'),
 
-    (1002, 2, TRUE,
+    (1002, 2, 'open', TRUE,
      'Analyze business data and create reports.',
      'Data Analyst',
      'Full-time', 'San Francisco, CA', 88000.00,
      '2026-09-02', '2026-10-20'),
 
-    (1003, 3, TRUE,
+    (1003, 3, 'open', TRUE,
      'Design user interfaces for mobile products.',
      'UX Designer',
      'Full-time', 'Remote', 95000.00,
      '2026-09-03', '2026-10-18'),
 
-    (1004, 4, TRUE,
+    (1004, 4, 'open', TRUE,
      'Build scalable cloud infrastructure.',
      'Cloud Engineer',
      'Full-time', 'Santa Clara, CA', 120000.00,
      '2026-09-04', '2026-10-25'),
 
-    (1005, 5, TRUE,
+    (1005, 5, 'open', TRUE,
      'Test software and automate quality checks.',
      'QA Automation Engineer',
      'Full-time', 'Austin, TX', 90000.00,
      '2026-09-05', '2026-10-22'),
 
-    (1006, 6, TRUE,
+    (1006, 6, 'open', TRUE,
      'Coordinate software development projects.',
      'Technical Project Manager',
      'Full-time', 'New York, NY', 110000.00,
      '2026-09-06', '2026-10-30'),
 
-    (1007, 7, TRUE,
+    (1007, 7, 'open', TRUE,
      'Protect company systems and investigate threats.',
      'Cybersecurity Analyst',
      'Full-time', 'Remote', 105000.00,
      '2026-09-07', '2026-10-28'),
 
-    (1008, 8, TRUE,
+    (1008, 8, 'open', TRUE,
      'Create APIs and maintain backend services.',
      'Backend Developer',
      'Full-time', 'Seattle, WA', 115000.00,
      '2026-09-08', '2026-11-01'),
 
-    (1009, 9, TRUE,
+    (1009, 9, 'open', TRUE,
      'Support database design and optimization.',
      'Database Administrator',
      'Full-time', 'Los Angeles, CA', 98000.00,
      '2026-09-09', '2026-10-27'),
 
-    (1010, 10, FALSE,
+    (1010, 10, 'closed', FALSE,
      'Develop dashboards for operational teams.',
      'Business Intelligence Developer',
      'Contract', 'Remote', 75000.00,

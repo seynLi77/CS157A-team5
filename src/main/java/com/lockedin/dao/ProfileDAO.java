@@ -36,8 +36,6 @@ public class ProfileDAO {
                 "THEN 'job_seeker' " +
                 "WHEN r.user_id IS NOT NULL " +
                 "THEN 'recruiter' " +
-                "WHEN a.user_id IS NOT NULL " +
-                "THEN 'admin' " +
                 "END AS role, " +
                 "js.location, " +
                 "js.resume_link, " +
@@ -50,8 +48,6 @@ public class ProfileDAO {
                 "ON u.user_id = js.user_id " +
                 "LEFT JOIN recruiter r " +
                 "ON u.user_id = r.user_id " +
-                "LEFT JOIN admin a " +
-                "ON u.user_id = a.user_id " +
                 "WHERE u.email = ?";
 
         try (
