@@ -1,17 +1,28 @@
 package com.lockedin.servlets;
 
-import com.lockedin.dao.InterviewDAO;
-import com.lockedin.dao.ProfileDAO;
-import com.lockedin.util.SessionUtil;
-import jakarta.servlet.ServletException;
-import jakarta.servlet.annotation.WebServlet;
-import jakarta.servlet.http.*;
 import java.io.IOException;
 import java.sql.SQLException;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeParseException;
 import java.util.Map;
 import java.util.UUID;
+
+import com.lockedin.dao.InterviewDAO;
+import com.lockedin.dao.ProfileDAO;
+import com.lockedin.util.SessionUtil;
+
+import jakarta.servlet.ServletException;
+import jakarta.servlet.annotation.WebServlet;
+import jakarta.servlet.http.HttpServlet;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpSession;
+
+/**
+ * Handles interview request from recruiters to job seekers.
+ *
+ * @author Jumana and Elaine
+ */
 
 @WebServlet("/interviews")
 public class InterviewServlet extends HttpServlet {
@@ -79,6 +90,10 @@ public class InterviewServlet extends HttpServlet {
                 req.setAttribute(
                     "applicants",
                     interviews.applicants(id)
+                );
+                req.setAttribute(
+                    "selectedApplicationId",
+                    value(req, "application_id")
                 );
             }
 
