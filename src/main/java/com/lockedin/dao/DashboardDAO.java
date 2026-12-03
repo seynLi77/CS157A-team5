@@ -18,7 +18,9 @@ import com.lockedin.util.DBConnection;
 
 public class DashboardDAO {
 
-    public static final String STATUS_UNDER_REVIEW = "Under Review";
+    public static final String STATUS_SUBMITTED = "Submitted";
+    public static final String STATUS_INTERVIEW = "Interview";
+    public static final String STATUS_ACCEPTED = "Accepted";
     public static final String STATUS_REJECTED = "Rejected";
 
     /** Number of days without an update before an application becomes stale. */
@@ -115,7 +117,9 @@ public class DashboardDAO {
             int recruiterId, int applicationId, String status)
             throws SQLException {
 
-        if (!STATUS_UNDER_REVIEW.equals(status)
+        if (!STATUS_SUBMITTED.equals(status)
+                && !STATUS_INTERVIEW.equals(status)
+                && !STATUS_ACCEPTED.equals(status)
                 && !STATUS_REJECTED.equals(status)) {
             throw new IllegalArgumentException("Invalid application status.");
         }
@@ -151,8 +155,7 @@ public class DashboardDAO {
                 "a.submission_date, a.last_updated, " +
                 "CASE " +
                 "  WHEN a.application_id IS NULL THEN 'Bookmarked' " +
-                "  WHEN a.status = 'Waitlisted' THEN 'Under Review' " +
-                "  WHEN a.status IN ('Submitted', 'Under Review') " +
+                "  WHEN a.status = 'Submitted' " +
                 "       AND DATEDIFF(CURDATE(), " +
                 "           COALESCE(a.last_updated, a.submission_date)) >= ? " +
                 "    THEN 'Stale' " +

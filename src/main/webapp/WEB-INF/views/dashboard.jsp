@@ -262,12 +262,14 @@
                         <tbody>
                         <% for (Map<String, Object> recruiterApplication : recruiterApplications) {
                                String applicationStatus = (String) recruiterApplication.get("status");
-                               String displayedStatus = "Submitted".equals(applicationStatus)
-                                       || "Waitlisted".equals(applicationStatus)
-                                       ? "Under Review" : applicationStatus;
-                               String statusClass = "Rejected".equals(displayedStatus)
+                               String displayedStatus = applicationStatus;
+                               String statusClass = "Accepted".equals(displayedStatus)
+                                       ? "application-status-accepted"
+                                       : "Rejected".equals(displayedStatus)
                                        ? "application-status-rejected"
-                                           : "application-status-review";
+                                       : "Interview".equals(displayedStatus)
+                                       ? "application-status-interviewing"
+                                       : "application-status-review";
                         %>
                             <tr>
                                 <td>
@@ -307,12 +309,15 @@
                                         <input type="hidden" name="application_id" value="<%= recruiterApplication.get("application_id") %>">
                                         <input type="hidden" name="job_id" value="<%= selectedJobId %>">
                                         <select name="status" class="application-status-select" aria-label="Application status">
-                                            <option value="Under Review" <%= "Under Review".equals(displayedStatus) ? "selected" : "" %>>Under Review</option>
+                                            <option value="Submitted" <%= "Submitted".equals(displayedStatus) ? "selected" : "" %>>Submitted</option>
+                                            <option value="Interview" <%= "Interview".equals(displayedStatus) ? "selected" : "" %>>Interview</option>
+                                            <option value="Accepted" <%= "Accepted".equals(displayedStatus) ? "selected" : "" %>>Accepted</option>
                                             <option value="Rejected" <%= "Rejected".equals(displayedStatus) ? "selected" : "" %>>Rejected</option>
                                         </select>
                                         <button class="btn btn-ghost btn-small" type="submit">Update</button>
                                     </form>
-                                    <% if (!"Rejected".equals(displayedStatus)) { %>
+                                    <% if (!"Rejected".equals(displayedStatus)
+                                            && !"Accepted".equals(displayedStatus)) { %>
                                         <a class="btn btn-primary btn-small"
                                            href="<%= ctx %>/interviews?application_id=<%= recruiterApplication.get("application_id") %>">
                                             Send interview
@@ -502,7 +507,7 @@
                            ? "application-status-accepted"
                            : "Rejected".equalsIgnoreCase(statusText)
                                ? "application-status-rejected"
-                               : "Interviewing".equalsIgnoreCase(statusText)
+                               : "Interview".equalsIgnoreCase(statusText)
                                    ? "application-status-interviewing"
                                    : "application-status-review";
             %>
