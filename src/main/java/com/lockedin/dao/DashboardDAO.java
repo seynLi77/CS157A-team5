@@ -20,7 +20,6 @@ public class DashboardDAO {
 
     public static final String STATUS_UNDER_REVIEW = "Under Review";
     public static final String STATUS_REJECTED = "Rejected";
-    public static final String STATUS_WAITLISTED = "Waitlisted";
 
     /** Number of days without an update before an application becomes stale. */
     private static final int DEFAULT_STALE_DAYS = 14;
@@ -73,7 +72,8 @@ public class DashboardDAO {
             int recruiterId, int jobId) throws SQLException {
 
         String sql =
-                "SELECT a.application_id, a.status, a.resume_link, " +
+                "SELECT a.application_id, a.status, " +
+                "COALESCE(NULLIF(a.resume_link, ''), js.resume_link) AS resume_link, " +
                 "a.message, a.submission_date, a.last_updated, " +
                 "u.first_name, u.last_name, u.email, js.location, " +
                 "jp.job_name " +
@@ -116,8 +116,7 @@ public class DashboardDAO {
             throws SQLException {
 
         if (!STATUS_UNDER_REVIEW.equals(status)
-                && !STATUS_REJECTED.equals(status)
-                && !STATUS_WAITLISTED.equals(status)) {
+                && !STATUS_REJECTED.equals(status)) {
             throw new IllegalArgumentException("Invalid application status.");
         }
 
@@ -152,6 +151,7 @@ public class DashboardDAO {
                 "a.submission_date, a.last_updated, " +
                 "CASE " +
                 "  WHEN a.application_id IS NULL THEN 'Bookmarked' " +
+                "  WHEN a.status = 'Waitlisted' THEN 'Under Review' " +
                 "  WHEN a.status IN ('Submitted', 'Under Review') " +
                 "       AND DATEDIFF(CURDATE(), " +
                 "           COALESCE(a.last_updated, a.submission_date)) >= ? " +

@@ -117,6 +117,7 @@
             .interview-card, .interview-form-card { padding: 18px; }
         }
     </style>
+    <link rel="stylesheet" href="<%=ctx%>/css/site-ui.css?v=6">
 </head>
 <body class="interviews-page">
 <nav class="navbar">

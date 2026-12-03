@@ -14,8 +14,9 @@
 
     <title>Log in — LockedIn</title>
 
-    <link rel="stylesheet" href="<%= request.getContextPath() %>/css/home.css?v=3">
+    <link rel="stylesheet" href="<%= request.getContextPath() %>/css/home.css?v=4">
     <link rel="stylesheet" href="<%= request.getContextPath() %>/css/login.css?v=3">
+    <link rel="stylesheet" href="<%= request.getContextPath() %>/css/site-ui.css?v=4">
 </head>
 
 <body class="login-page-shell">
@@ -65,9 +66,9 @@
             LockedIn
         </a>
 
-        <a class="back-home"
+        <a class="btn btn-ghost back-home"
            href="<%= request.getContextPath() %>/home">
-            Back to home
+            Back
         </a>
     </div>
 </nav>
@@ -138,7 +139,7 @@
 </main>
 
 <footer>
-    <p>© 2026 LockedIn. A student project — CS157A Team 5.</p>
+    <p>© 2026 LockedIn.</p>
 </footer>
 
 <script src="<%= request.getContextPath() %>/js/home.js?v=3"></script>

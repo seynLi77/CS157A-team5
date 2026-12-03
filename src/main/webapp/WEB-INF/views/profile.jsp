@@ -14,6 +14,7 @@
             (Map<String, Object>) request.getAttribute("profile");
 
     String role = "";
+    String currentPath = request.getServletPath();
 
     if (profile != null &&
             profile.get("role") != null) {
@@ -49,60 +50,8 @@
     <title>My Profile — LockedIn</title>
 
     <link rel="stylesheet" href="<%= request.getContextPath() %>/css/home.css?v=3">
-    <link rel="stylesheet" href="<%= request.getContextPath() %>/css/profile.css?v=3">
-
-    <style>
-        .skill-select {
-            display: none;
-        }
-
-        .skills-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 10px;
-            margin-top: 10px;
-        }
-
-        .skill-option {
-            cursor: pointer;
-        }
-
-        .skill-option input {
-            position: absolute;
-            opacity: 0;
-            pointer-events: none;
-        }
-
-        .skill-card {
-            display: block;
-            padding: 10px 12px;
-            border: 1px solid #38434B;
-            border-radius: 10px;
-            background: #22272B;
-            color: #A7B0B6;
-            font-size: 13px;
-            text-align: center;
-            transition: all 0.2s ease;
-        }
-
-        .skill-card:hover {
-            border-color: #70B5F9;
-            color: #FFFFFF;
-        }
-
-        .skill-option input:checked + .skill-card {
-            background: #0A66C2;
-            border-color: #0A66C2;
-            color: #FFFFFF;
-            font-weight: 600;
-        }
-
-        @media (max-width: 700px) {
-            .skills-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
-        }
-    </style>
+    <link rel="stylesheet" href="<%= request.getContextPath() %>/css/profile.css?v=7">
+    <link rel="stylesheet" href="<%= request.getContextPath() %>/css/site-ui.css?v=8">
 
 </head>
 
@@ -113,7 +62,7 @@
     <div class="wrap nav-content">
 
         <a class="logo"
-           href="<%= request.getContextPath() %>/dashboard">
+           href="<%= request.getContextPath() %>/home">
 
             <span class="logo-mark">
 
@@ -167,14 +116,32 @@
 
 
         <div class="nav-actions">
-
+            <a href="<%= request.getContextPath() %>/interviews"
+               class="btn btn-ghost <%= "/interviews".equals(currentPath) ? "active-nav" : "" %>">
+                Interviews
+            </a>
             <a href="<%= request.getContextPath() %>/dashboard"
-               class="back-link">
-                Back to dashboard
+               class="btn btn-ghost <%= "/dashboard".equals(currentPath) ? "active-nav" : "" %>">
+                Dashboard
+            </a>
+            <% if ("recruiter".equals(role)) { %>
+                <a href="<%= request.getContextPath() %>/recruiter-jobs"
+                   class="btn btn-ghost <%= "/recruiter-jobs".equals(currentPath) ? "active-nav" : "" %>">
+                    Manage job postings
+                </a>
+            <% } else { %>
+                <a href="<%= request.getContextPath() %>/jobs"
+                   class="btn btn-ghost <%= "/jobs".equals(currentPath) ? "active-nav" : "" %>">
+                    Browse jobs
+                </a>
+            <% } %>
+            <a href="<%= request.getContextPath() %>/profile"
+               class="btn btn-ghost active-nav">
+                My Profile
             </a>
 
             <a href="<%= request.getContextPath() %>/logout"
-               class="logout-button">
+               class="btn btn-primary">
                 Sign out
             </a>
 
@@ -190,10 +157,6 @@
     <section class="profile-card">
 
         <div class="profile-heading">
-
-            <p class="eyebrow">
-                ACCOUNT SETTINGS
-            </p>
 
             <h1>
                 My Profile
@@ -400,11 +363,24 @@
 
                         <div class="form-group">
 
-                            <label>
+                            <label for="skill-search">
                                 Skills
                             </label>
 
-                            <div class="skills-grid">
+                            <div class="skills-picker" id="skills-picker">
+
+                                <div class="skills-picker-input">
+
+                                    <div class="selected-skills" id="selected-skills"></div>
+
+                                    <input id="skill-search"
+                                           type="search"
+                                           placeholder="Search and add skills"
+                                           autocomplete="off">
+
+                                </div>
+
+                                <div class="skills-options" id="skills-options">
 
                                 <% if (skills != null) { %>
 
@@ -433,7 +409,7 @@
                                                        ? "checked"
                                                        : "" %>>
 
-                                            <span class="skill-card">
+                                            <span>
                                                 <%= skillName %>
                                             </span>
 
@@ -443,7 +419,17 @@
 
                                 <% } %>
 
+                                    <p class="skills-no-results" id="skills-no-results" hidden>
+                                        No matching skills found.
+                                    </p>
+
+                                </div>
+
                             </div>
+
+                            <small class="form-help">
+                                Search for a skill, then select it. You can remove selected skills from the field.
+                            </small>
 
                         </div>
 
@@ -524,12 +510,12 @@
 
     <p>
         © 2026 LockedIn.
-        A student project — CS157A Team 5.
     </p>
 
 </footer>
 
 <script src="<%= request.getContextPath() %>/js/home.js?v=3"></script>
+<script src="<%= request.getContextPath() %>/js/profile.js?v=2"></script>
 
 </body>
 </html>

@@ -10,7 +10,7 @@ document.addEventListener('DOMContentLoaded', function () {
   // Nav blends into hero on load, becomes solid once scrolled
   // -------------------------------------------------------------
   var navbar = document.querySelector('.navbar');
-  if (navbar) {
+  if (navbar && document.body.classList.contains('home-page')) {
     var scrollThreshold = 40;
 
     function updateNavState() {

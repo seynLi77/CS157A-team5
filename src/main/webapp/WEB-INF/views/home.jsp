@@ -4,22 +4,24 @@
     Author: Gianna
 --%>
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
+<% boolean loggedIn = session.getAttribute("email") != null; %>
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>LockedIn — Lock in. Find a job.</title>
-<link rel="stylesheet" href="<%= request.getContextPath() %>/css/home.css">
+<link rel="stylesheet" href="<%= request.getContextPath() %>/css/home.css?v=4">
+<link rel="stylesheet" href="<%= request.getContextPath() %>/css/site-ui.css?v=2">
 </head>
-<body>
+<body class="home-page">
 
 <!-- ============================================================ -->
 <!-- NAV                                                           -->
 <!-- ============================================================ -->
 <nav class="navbar">
   <div class="wrap">
-    <div class="logo">
+    <a class="logo" href="<%= request.getContextPath() %>/home">
       <span class="logo-mark">
         <svg width="26" height="26" viewBox="0 0 24 24">
           <defs>
@@ -36,16 +38,20 @@
           <rect x="3.5" y="11" width="17" height="12" rx="4" fill="#0A66C2" mask="url(#lockedin-keyhole-mask)"/>
         </svg>
       </span>
-      LockedIn
-    </div>
+    </a>
     <div class="nav-links">
       <a href="#" data-dummy-link>About us</a>
       <a href="#" data-dummy-link>Job seekers</a>
       <a href="#" data-dummy-link>Employers</a>
     </div>
     <div class="nav-actions">
-      <a href="${pageContext.request.contextPath}/login" class="btn btn-ghost">Log in</a>
-      <a href="<%= request.getContextPath() %>/signup"   class="btn btn-primary"> Sign up</a>
+      <% if (loggedIn) { %>
+        <a href="<%= request.getContextPath() %>/dashboard" class="btn btn-ghost">Dashboard</a>
+        <a href="<%= request.getContextPath() %>/logout" class="btn btn-primary">Sign out</a>
+      <% } else { %>
+        <a href="<%= request.getContextPath() %>/login" class="btn btn-ghost">Log in</a>
+        <a href="<%= request.getContextPath() %>/signup" class="btn btn-primary">Sign up</a>
+      <% } %>
       <button class="hamburger" id="hamburger-btn" aria-label="Menu" aria-expanded="false">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
           <line x1="3" y1="6" x2="21" y2="6"></line>
@@ -66,6 +72,10 @@
 <!-- HERO                                                          -->
 <!-- ============================================================ -->
 <section class="hero">
+  <div class="hero-image" aria-hidden="true">
+    <img src="<%= request.getContextPath() %>/assets/job-search-hero.jpg"
+         alt="">
+  </div>
   <div class="wrap">
     <h1>Lock in.<br><span class="accent">Find a job.</span></h1>
     <p class="stat-line"><strong>${openJobCount}</strong> jobs ready to be found.</p>
@@ -104,8 +114,8 @@
 <section class="section dashboard-section">
   <div class="wrap">
     <div class="dashboard-copy">
-      <h2>Stop tracking applications by hand.</h2>
-      <p>Every job you've saved or applied to, in one dashboard — status, company, and how long it's been sitting there. No more spreadsheets.</p>
+      <h2>Keep your applications in one place.</h2>
+      <p>Save a role or submit an application, then check its status from one dashboard. No spreadsheet required.</p>
       <a href="#" class="btn btn-primary" data-dummy-link>See your dashboard</a>
     </div>
     <div class="dashboard-mock">
@@ -184,8 +194,8 @@
       </div>
     </div>
     <div class="dashboard-copy">
-      <h2>Stop searching. Start matching.</h2>
-      <p>LockedIn ranks open roles against your skills and location, so the jobs at the top of your feed are ones you're actually qualified for — not just the newest postings.</p>
+      <h2>Find roles that fit.</h2>
+      <p>See open roles that match your skills and location, instead of sorting through the newest postings first.</p>
       <a href="#" class="btn btn-primary" data-dummy-link>See your matches</a>
     </div>
   </div>
@@ -198,7 +208,7 @@
   <div class="wrap">
     <div class="section-head">
       <h2>Top-paying roles open right now</h2>
-      <p>A few of the highest-paying openings on LockedIn this week.</p>
+    <p>A few high-paying openings available this week.</p>
     </div>
     <div class="job-marquee-outer">
       <div class="job-marquee-track">
@@ -300,25 +310,28 @@
 <!-- ============================================================ -->
 <section class="section">
   <div class="wrap">
-    <div class="carousel-label">Employers hiring on LockedIn</div>
+    <div class="section-head">
+      <h2>Employers hiring</h2>
+      <p>Explore companies with roles open to new candidates.</p>
+    </div>
   </div>
   <div class="carousel-track-outer">
     <div class="carousel-track">
-      <div class="employer-badge"><span class="badge-mark">A</span></div>
-      <div class="employer-badge"><span class="badge-mark">G</span></div>
-      <div class="employer-badge"><span class="badge-mark">S</span></div>
-      <div class="employer-badge"><span class="badge-mark">M</span></div>
-      <div class="employer-badge"><span class="badge-mark">H</span></div>
-      <div class="employer-badge"><span class="badge-mark">P</span></div>
-      <div class="employer-badge"><span class="badge-mark">C</span></div>
+      <div class="employer-badge"><img src="<%= request.getContextPath() %>/assets/companies/apple.svg" alt="Apple"></div>
+      <div class="employer-badge"><img src="<%= request.getContextPath() %>/assets/companies/google.svg" alt="Google"></div>
+      <div class="employer-badge"><img src="<%= request.getContextPath() %>/assets/companies/amazon.svg" alt="Amazon"></div>
+      <div class="employer-badge"><img src="<%= request.getContextPath() %>/assets/companies/microsoft.svg" alt="Microsoft"></div>
+      <div class="employer-badge"><img src="<%= request.getContextPath() %>/assets/companies/meta.svg" alt="Meta"></div>
+      <div class="employer-badge"><img src="<%= request.getContextPath() %>/assets/companies/ibm.svg" alt="IBM"></div>
+      <div class="employer-badge"><img src="<%= request.getContextPath() %>/assets/companies/cisco.svg" alt="Cisco"></div>
       <!-- duplicated for seamless scroll loop -->
-      <div class="employer-badge"><span class="badge-mark">A</span></div>
-      <div class="employer-badge"><span class="badge-mark">G</span></div>
-      <div class="employer-badge"><span class="badge-mark">S</span></div>
-      <div class="employer-badge"><span class="badge-mark">M</span></div>
-      <div class="employer-badge"><span class="badge-mark">H</span></div>
-      <div class="employer-badge"><span class="badge-mark">P</span></div>
-      <div class="employer-badge"><span class="badge-mark">C</span></div>
+      <div class="employer-badge"><img src="<%= request.getContextPath() %>/assets/companies/apple.svg" alt="Apple"></div>
+      <div class="employer-badge"><img src="<%= request.getContextPath() %>/assets/companies/google.svg" alt="Google"></div>
+      <div class="employer-badge"><img src="<%= request.getContextPath() %>/assets/companies/amazon.svg" alt="Amazon"></div>
+      <div class="employer-badge"><img src="<%= request.getContextPath() %>/assets/companies/microsoft.svg" alt="Microsoft"></div>
+      <div class="employer-badge"><img src="<%= request.getContextPath() %>/assets/companies/meta.svg" alt="Meta"></div>
+      <div class="employer-badge"><img src="<%= request.getContextPath() %>/assets/companies/ibm.svg" alt="IBM"></div>
+      <div class="employer-badge"><img src="<%= request.getContextPath() %>/assets/companies/cisco.svg" alt="Cisco"></div>
     </div>
   </div>
 </section>
@@ -353,12 +366,8 @@
     </div>
     <div class="footer-wordmark">LockedIn</div>
     <div class="footer-bottom">
-      <div>&copy; 2026 LockedIn. A student project — CS157A Team 5.</div>
       <div class="footer-social">
-        <a href="#" data-dummy-link aria-label="LinkedIn">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.11 1 2.5 1s2.48 1.12 2.48 2.5zM.5 8h4V23h-4V8zM8.5 8h3.8v2.05h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V23h-4v-6.8c0-1.62-.03-3.7-2.26-3.7-2.27 0-2.62 1.77-2.62 3.6V23h-4V8z"/></svg>
-        </a>
-        <a href="#" data-dummy-link aria-label="GitHub">
+        <a href="https://github.com/seynLi77/CS157A-team5" aria-label="GitHub">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5 3.3 9.3 7.9 10.8.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.4-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11 11 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.9 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6 4.6-1.5 7.9-5.8 7.9-10.8C23.5 5.7 18.3.5 12 .5z"/></svg>
         </a>
       </div>
