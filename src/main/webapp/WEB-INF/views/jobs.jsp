@@ -21,13 +21,14 @@
     <title>Browse jobs — LockedIn</title>
     <link rel="stylesheet" href="<%= ctx %>/css/home.css">
     <link rel="stylesheet" href="<%= ctx %>/css/jobs.css">
+    <link rel="stylesheet" href="<%= ctx %>/css/site-ui.css?v=1">
 </head>
 
 <body>
 
 <nav class="navbar">
     <div class="wrap">
-        <div class="logo">
+        <a class="logo" href="<%= ctx %>/home">
             <span class="logo-mark">
                 <svg width="26" height="26" viewBox="0 0 24 24">
                     <defs>
@@ -44,10 +45,12 @@
                 </svg>
             </span>
             LockedIn
-        </div>
+        </a>
 
         <div class="nav-actions">
+            <a href="<%= ctx %>/interviews" class="btn btn-ghost">Interviews</a>
             <a href="<%= ctx %>/dashboard" class="btn btn-ghost">Dashboard</a>
+            <a href="<%= ctx %>/jobs" class="btn btn-ghost active-nav">Browse jobs</a>
             <a href="<%= ctx %>/profile" class="btn btn-ghost">My Profile</a>
             <a href="<%= ctx %>/logout" class="btn btn-primary">Sign out</a>
         </div>
@@ -175,7 +178,7 @@
 
 <footer>
     <div class="wrap">
-        <p>© 2026 LockedIn. A student project — CS157A Team 5.</p>
+        <p>© 2026 LockedIn.</p>
     </div>
 </footer>
 

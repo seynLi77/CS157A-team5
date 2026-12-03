@@ -16,7 +16,10 @@
     <title>Sign up — LockedIn</title>
 
     <link rel="stylesheet"
-          href="<%= request.getContextPath() %>/css/login.css">
+          href="<%= request.getContextPath() %>/css/home.css?v=4">
+
+    <link rel="stylesheet"
+          href="<%= request.getContextPath() %>/css/login.css?v=4">
 
     <style>
         .name-row {
@@ -124,9 +127,11 @@
             }
         }
     </style>
+    <link rel="stylesheet"
+          href="<%= request.getContextPath() %>/css/site-ui.css?v=4">
 </head>
 
-<body>
+<body class="login-page-shell signup-page-shell">
 
 <nav class="navbar">
     <div class="wrap navbar-inner">
@@ -134,14 +139,20 @@
         <a class="logo"
            href="<%= request.getContextPath() %>/home">
 
-            <span class="logo-mark">🔒</span>
+            <span class="logo-mark">
+                <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true">
+                    <defs><mask id="signup-keyhole-mask"><rect width="24" height="24" fill="#FFFFFF"/><circle cx="12" cy="16.4" r="1.6" fill="#000000"/><path d="M10.9 19.2H13.1L12.6 22C12.6 22.5 11.4 22.5 11.4 22Z" fill="#000000"/></mask></defs>
+                    <path d="M7 9V8C7 4.5 9.5 2 12 2C14.5 2 17 4.5 17 8V9" stroke="#0A66C2" stroke-width="4" stroke-linecap="round" fill="none"/>
+                    <rect x="3.5" y="11" width="17" height="12" rx="4" fill="#0A66C2" mask="url(#signup-keyhole-mask)"/>
+                </svg>
+            </span>
 
             LockedIn
         </a>
 
-        <a class="back-home"
-           href="<%= request.getContextPath() %>/login">
-            Already have an account?
+        <a class="btn btn-ghost back-home"
+           href="<%= request.getContextPath() %>/home">
+            Back
         </a>
 
     </div>
@@ -482,7 +493,6 @@
 
     <p>
         © 2026 LockedIn.
-        A student project — CS157A Team 5.
     </p>
 
 </footer>
