@@ -55,6 +55,7 @@ public class JobDetailsServlet extends HttpServlet {
 
             request.setAttribute("job", job);
             request.setAttribute("canApply", canApply);
+            request.setAttribute("userRole", profile == null ? null : profile.get("role"));
             request.getRequestDispatcher("/WEB-INF/views/job-details.jsp")
                     .forward(request, response);
         } catch (SQLException e) {

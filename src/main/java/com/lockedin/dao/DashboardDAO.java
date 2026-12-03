@@ -20,7 +20,6 @@ public class DashboardDAO {
 
     public static final String STATUS_UNDER_REVIEW = "Under Review";
     public static final String STATUS_REJECTED = "Rejected";
-    public static final String STATUS_WAITLISTED = "Waitlisted";
 
     /** Number of days without an update before an application becomes stale. */
     private static final int DEFAULT_STALE_DAYS = 14;
@@ -116,8 +115,7 @@ public class DashboardDAO {
             throws SQLException {
 
         if (!STATUS_UNDER_REVIEW.equals(status)
-                && !STATUS_REJECTED.equals(status)
-                && !STATUS_WAITLISTED.equals(status)) {
+                && !STATUS_REJECTED.equals(status)) {
             throw new IllegalArgumentException("Invalid application status.");
         }
 
@@ -152,6 +150,7 @@ public class DashboardDAO {
                 "a.submission_date, a.last_updated, " +
                 "CASE " +
                 "  WHEN a.application_id IS NULL THEN 'Bookmarked' " +
+                "  WHEN a.status = 'Waitlisted' THEN 'Under Review' " +
                 "  WHEN a.status IN ('Submitted', 'Under Review') " +
                 "       AND DATEDIFF(CURDATE(), " +
                 "           COALESCE(a.last_updated, a.submission_date)) >= ? " +

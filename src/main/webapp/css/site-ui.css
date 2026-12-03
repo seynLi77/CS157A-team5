@@ -1,0 +1,1022 @@
+/* Shared LockedIn UI layer. Loaded after page-specific styles so every view
+   uses the same surfaces, controls, spacing, and feedback colors. */
+:root {
+  --info: #0177b7;
+  --error: #d22e2e;
+  --accent: #8d6cab;
+  --border: #e6e9ec;
+  --primary: #0a66c2;
+  --success: #37833b;
+  --surface: #ffffff;
+  --warning: #b24020;
+  --secondary: #004182;
+  --text-muted: #7a8b98;
+  --background: #f3f6f8;
+  --text-primary: #1d2226;
+  --text-secondary: #434649;
+
+  --bg: var(--background);
+  --bg-elevated: var(--surface);
+  --bg-card: var(--surface);
+  --blue: var(--primary);
+  --blue-light: var(--info);
+  --blue-dim: var(--secondary);
+  --blue-secondary: var(--secondary);
+  --text: var(--text-primary);
+  --font-display: Arial, Helvetica, sans-serif;
+  --font-header: Arial, Helvetica, sans-serif;
+  --font-body: Arial, Helvetica Neue, sans-serif;
+  --radius: 6px;
+  --line: var(--border);
+  --line-strong: #b7c3cc;
+  --danger: var(--error);
+  --success-color: var(--success);
+}
+
+html,
+body {
+  background: var(--background);
+  color: var(--text-primary);
+}
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-body);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+main.page,
+main.profile-page,
+main.login-page,
+.interviews-page > main {
+  flex: 1;
+}
+
+.dashboard-page > .wrap {
+  padding-top: 104px;
+  padding-bottom: 60px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+.dashboard-page.page {
+  padding-top: 0;
+}
+
+.navbar,
+.recruiter-page .navbar {
+  background: var(--surface) !important;
+  border: 0;
+  border-bottom: 1px solid var(--border);
+  box-shadow: none !important;
+  backdrop-filter: none;
+}
+.navbar .logo {
+  color: var(--text-primary);
+  font-size: 0;
+}
+.logo-mark {
+  background: url("../assets/lockedin-logo.png") center / contain no-repeat;
+  font-size: 0;
+}
+.logo-mark svg {
+  display: none;
+}
+.navbar .nav-actions {
+  flex-wrap: wrap;
+}
+.navbar .btn {
+  min-height: 36px;
+}
+body:not(.home-page) .navbar,
+body:not(.home-page) .recruiter-page .navbar {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  width: auto;
+  transform: none;
+  border-radius: 0;
+  transition: none;
+}
+body:not(.home-page) .navbar .wrap {
+  height: 68px;
+  padding: 0 32px;
+}
+
+input,
+select,
+textarea,
+button {
+  font-family: var(--font-body);
+}
+input,
+select,
+textarea {
+  color-scheme: light;
+}
+
+select {
+  appearance: auto;
+  padding-right: 13px !important;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--text-tertiary);
+  opacity: 1;
+}
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+}
+
+.flash,
+.message,
+.notice,
+.error-message,
+.success-message {
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+.flash-success,
+.success-message {
+  border-color: rgba(74, 222, 128, 0.35);
+}
+.flash-error,
+.error-message {
+  border-color: rgba(240, 135, 107, 0.45);
+}
+.flash-success,
+.success-message {
+  background: #e8f5e9 !important;
+  color: var(--success) !important;
+}
+.flash-error,
+.error-message {
+  background: #fdecec !important;
+  color: var(--error) !important;
+}
+
+.back-link,
+.inline-link {
+  color: var(--blue-light);
+  font-weight: 600;
+}
+.back-link:hover,
+.inline-link:hover {
+  color: #fff;
+}
+
+.form-card,
+.profile-card,
+.login-card,
+.job-detail-card,
+.postings-section,
+.interviews-page article,
+.interviews-page form.invite {
+  border-color: var(--line);
+  background: var(--surface) !important;
+  border-radius: 6px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+}
+
+.form-card input,
+.form-card textarea,
+.form-card select,
+.interviews-page input,
+.interviews-page textarea,
+.interviews-page select {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--text);
+}
+
+.form-card input:focus,
+.form-card textarea:focus,
+.form-card select:focus,
+.interviews-page input:focus,
+.interviews-page textarea:focus,
+.interviews-page select:focus {
+  border-color: var(--blue-light);
+  box-shadow: 0 0 0 3px rgba(112, 181, 249, 0.13);
+}
+
+.interviews-page {
+  padding-top: 92px;
+}
+.interviews-page main {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 28px 32px 72px;
+}
+.interviews-page article,
+.interviews-page form.invite {
+  margin: 20px 0;
+  padding: 24px;
+  border-radius: 14px;
+}
+.interviews-page h1,
+.interviews-page h2,
+.interviews-page h3 {
+  font-family: var(--font-header);
+}
+.interviews-page h1 {
+  margin: 0 0 12px;
+  font-size: 36px;
+}
+.interviews-page h2 {
+  margin-top: 34px;
+}
+.interviews-page article h3 {
+  margin-top: 0;
+  color: var(--text);
+}
+.interviews-page label {
+  margin-top: 16px;
+  color: var(--text);
+  font-weight: 650;
+}
+.interviews-page button {
+  min-height: 42px;
+  padding: 9px 18px;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  color: #fff;
+  background: var(--blue);
+  font-weight: 700;
+}
+.interviews-page button:hover {
+  background: var(--blue-light);
+}
+.interviews-page .notice {
+  background: rgba(112, 181, 249, 0.12);
+  color: var(--blue-light);
+}
+
+body > footer {
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+}
+body:not(.home-page) > footer {
+  padding: 20px;
+  color: var(--text-muted);
+  text-align: center;
+  font-size: 12px;
+}
+body:not(.home-page) > footer .wrap {
+  max-width: none;
+  padding: 0;
+}
+
+/* LinkedIn-style flat surfaces: keep the UI quiet and content-led. */
+.btn,
+.login-button,
+.save-button,
+.interviews-page button {
+  border-radius: 4px;
+}
+.btn-primary,
+.login-button,
+.save-button,
+.interviews-page button {
+  background: var(--primary);
+}
+.btn-primary:hover,
+.login-button:hover,
+.save-button:hover,
+.interviews-page button:hover {
+  background: var(--secondary);
+  transform: none;
+}
+.btn-ghost {
+  color: var(--text-secondary);
+  border-color: var(--border);
+  background: var(--surface);
+}
+.btn-ghost:hover {
+  color: var(--text-primary);
+  border-color: var(--primary);
+  background: #eef7ff;
+}
+.job-actions .btn,
+.job-actions form .btn,
+.job-actions .pill {
+  width: 88px;
+  height: 38px;
+  min-width: 88px;
+  min-height: 38px;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+}
+.job-search input[type="search"],
+.job-search .btn {
+  height: 44px;
+}
+.nav-actions .active-nav {
+  border-color: var(--primary);
+  background: #eaf4fb;
+  color: var(--primary);
+}
+.hero::before {
+  display: none;
+}
+.home-page .hero {
+  position: relative;
+  min-height: min(640px, 72vh);
+  overflow: hidden;
+  background: var(--secondary);
+}
+.home-page .hero-image {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  overflow: hidden;
+}
+.home-page .hero-image::after {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(0, 65, 130, 0.86),
+    rgba(10, 102, 194, 0.48)
+  );
+  content: "";
+}
+.home-page .hero-image img {
+  width: 100% !important;
+  height: 100% !important;
+  display: block;
+  object-fit: cover;
+  object-position: center;
+}
+.home-page .hero > .wrap {
+  position: relative;
+  z-index: 2;
+  text-shadow: 0 2px 10px rgba(0, 36, 73, 0.62);
+}
+.home-page .hero::before {
+  display: block;
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(243, 246, 248, 0) 64%,
+    rgba(243, 246, 248, 0.18) 78%,
+    var(--background) 100%
+  );
+  content: "";
+  pointer-events: none;
+}
+.home-page .hero h1,
+.home-page .hero .stat-line {
+  text-shadow: 0 3px 12px rgba(0, 36, 73, 0.72);
+}
+.home-page .hero .search-bar {
+  box-shadow: 0 8px 22px rgba(0, 36, 73, 0.28);
+  text-shadow: none;
+}
+.home-page .hero .tag-btn {
+  box-shadow: 0 4px 12px rgba(0, 36, 73, 0.2);
+  text-shadow: none;
+}
+.hero h1 {
+  max-width: 760px;
+  font-size: clamp(44px, 7vw, 76px);
+  font-weight: 700;
+  line-height: 1.08;
+  text-transform: none;
+  letter-spacing: -0.03em;
+  color: #ffffff;
+}
+.hero h1 .accent {
+  color: #c8e4ff;
+}
+.hero .stat-line {
+  color: rgba(255, 255, 255, 0.88);
+}
+.hero .stat-line strong {
+  background: none;
+  color: #ffffff;
+  animation: none;
+}
+.mock-pill.interviewing {
+  background: #eaf4fb;
+  color: var(--info);
+}
+.mock-pill.review {
+  background: #f3ecfa;
+  color: var(--accent);
+}
+.mock-pill.accepted {
+  background: #e8f5e9;
+  color: var(--success);
+}
+.mock-pill.stale {
+  background: #fdf0ec;
+  color: var(--warning);
+}
+.search-bar,
+.job-card,
+.dashboard-mock,
+.recommender-mock,
+.employer-badge {
+  background: var(--surface);
+  border-color: var(--border);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+.search-bar {
+  border-radius: 6px;
+}
+.employer-badge img {
+  width: 96px;
+  height: 96px;
+  object-fit: contain;
+  filter: brightness(0) saturate(100%) invert(31%) sepia(64%) saturate(2050%)
+    hue-rotate(184deg) brightness(88%) contrast(93%);
+}
+.tag-btn {
+  background: var(--surface);
+  border-color: var(--border);
+  color: var(--text-secondary);
+  border-radius: 4px;
+}
+.tag-btn.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+}
+.section-head::before,
+.recommender-mock::before,
+.dashboard-mock::before {
+  display: none;
+}
+.section-head h2,
+.dashboard-copy h2 {
+  color: var(--text-primary);
+}
+.section-head p,
+.dashboard-copy p {
+  color: var(--text-secondary);
+}
+.job-card {
+  border-radius: 6px;
+}
+.recommender-mock,
+.dashboard-mock {
+  border-radius: 6px;
+}
+.footer-wordmark {
+  color: var(--primary);
+}
+.home-page .footer-social {
+  margin-left: auto;
+}
+
+/* Route-specific dark-theme declarations are overridden here for consistency. */
+.recruiter-page .recruiter-form-card,
+.recruiter-page .postings-section,
+.recruiter-page .job-detail-card,
+.login-page-shell .login-card,
+.profile-page-shell .profile-card {
+  background: var(--surface) !important;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+}
+.recruiter-page .recruiter-form-card,
+.recruiter-page .postings-section {
+  width: 100%;
+  max-width: 1100px;
+  box-sizing: border-box;
+  margin-right: auto;
+  margin-left: auto;
+}
+.recruiter-page .recruiter-heading {
+  max-width: 1100px;
+  margin-right: auto;
+  margin-left: auto;
+}
+.recruiter-page .recruiter-table {
+  width: 100%;
+  min-width: 0;
+  table-layout: auto;
+}
+.recruiter-page .recruiter-table th,
+.recruiter-page .recruiter-table td {
+  white-space: nowrap;
+  overflow-wrap: normal;
+}
+.recruiter-page .recruiter-table td:first-child {
+  min-width: 0;
+}
+.recruiter-page .recruiter-table .row-actions {
+  justify-content: flex-start;
+  flex-wrap: nowrap;
+  gap: 6px;
+}
+.recruiter-dashboard-page .recruiter-applications-table {
+  min-width: 0;
+}
+.recruiter-dashboard-page .recruiter-applications-table th,
+.recruiter-dashboard-page .recruiter-applications-table td,
+.dashboard-page .data-table th,
+.dashboard-page .data-table td {
+  white-space: nowrap;
+  overflow-wrap: normal;
+}
+.dashboard-page .data-table {
+  width: 100%;
+  min-width: 0;
+  table-layout: auto;
+}
+.recruiter-page .table-scroll,
+.dashboard-page .table-scroll {
+  overflow-x: visible;
+}
+.dashboard-page .data-table th,
+.dashboard-page .data-table td {
+  padding-right: 10px;
+  padding-left: 10px;
+  font-size: 13px;
+}
+.resume-link {
+  display: inline-flex;
+  margin-top: 6px;
+  text-decoration: none;
+}
+.resume-link.is-disabled {
+  cursor: not-allowed;
+  opacity: 0.65;
+  pointer-events: none;
+}
+@media (max-width: 1100px) {
+  .recruiter-page .table-scroll,
+  .dashboard-page .table-scroll {
+    overflow-x: auto;
+  }
+  .recruiter-page .recruiter-table {
+    min-width: 900px;
+  }
+  .recruiter-dashboard-page .recruiter-applications-table,
+  .dashboard-page .data-table {
+    min-width: 980px;
+  }
+}
+.profile-page-shell .skills-picker:focus-within .skills-picker-input {
+  border-color: var(--border) !important;
+  box-shadow: none !important;
+}
+.profile-page-shell #skill-search:focus {
+  border: 0 !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  outline: none !important;
+}
+.interviews-page main {
+  width: min(900px, calc(100% - 48px));
+  max-width: none;
+  box-sizing: border-box;
+}
+.interviews-page article,
+.interviews-page form.invite {
+  width: 100%;
+  box-sizing: border-box;
+}
+.field input,
+.field textarea,
+.field select,
+.money-input,
+.skills-editor,
+.date-picker,
+.form-group input,
+.form-group textarea,
+.form-group select,
+.dashboard-job-picker select,
+.application-status-select,
+.job-search input[type="search"] {
+  background: var(--surface) !important;
+  color: var(--text-primary) !important;
+  border-color: var(--border) !important;
+}
+.field input:focus,
+.field textarea:focus,
+.field select:focus,
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus,
+.dashboard-job-picker select:focus,
+.application-status-select:focus,
+.job-search input[type="search"]:focus {
+  border-color: var(--primary) !important;
+  box-shadow: 0 0 0 2px rgba(10, 102, 194, 0.14) !important;
+}
+.login-page-shell .form-group input,
+.login-page-shell .form-group select,
+.login-page-shell .form-group textarea,
+.login-page-shell select,
+.login-page-shell textarea {
+  background: var(--surface) !important;
+  color: var(--text-primary) !important;
+  border-color: var(--border) !important;
+  border-radius: 6px;
+}
+.login-page-shell .form-group input:focus,
+.login-page-shell .form-group select:focus,
+.login-page-shell .form-group textarea:focus,
+.login-page-shell select:focus,
+.login-page-shell textarea:focus {
+  border-color: var(--primary) !important;
+  box-shadow: 0 0 0 2px rgba(10, 102, 194, 0.14) !important;
+}
+.login-page-shell .skill-card {
+  border-color: var(--border);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--text-secondary);
+}
+.login-page-shell .skill-card:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+.date-picker {
+  position: relative;
+  display: flex;
+  align-items: center;
+  overflow: visible;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface);
+}
+.date-picker:focus-within {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 2px rgba(10, 102, 194, 0.14);
+}
+.date-picker.input-invalid {
+  border-color: var(--error) !important;
+  box-shadow: 0 0 0 2px rgba(210, 46, 46, 0.12) !important;
+}
+.interviews-page #interview-time {
+  width: 100%;
+  height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--text-primary);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='19' height='19' viewBox='0 0 24 24' fill='none' stroke='%230A66C2' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='8.5'/%3E%3Cpath d='M12 7v5l3 2'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 19px 19px;
+  padding-right: 42px;
+}
+.interviews-page #interview-time:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 2px rgba(10, 102, 194, 0.14);
+}
+.date-picker > input[type="text"],
+#deadline_display {
+  flex: 1;
+  width: 100%;
+  height: 44px !important;
+  padding: 0 12px;
+  border: 0 !important;
+  border-radius: 6px 0 0 6px !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+.date-toggle,
+#deadline-toggle {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 44px !important;
+  padding: 0;
+  border: 0;
+  border-radius: 0 6px 6px 0;
+  background: transparent;
+  color: var(--primary);
+  cursor: pointer;
+}
+.date-toggle:hover {
+  background: #eef7ff;
+}
+.date-toggle svg {
+  width: 19px;
+  height: 19px;
+  fill: none !important;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.date-toggle svg * {
+  fill: none !important;
+  stroke: inherit;
+}
+.calendar-popover {
+  position: absolute;
+  z-index: 20;
+  top: calc(100% + 8px);
+  right: 0;
+  width: 300px;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.14);
+}
+.calendar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 13px;
+  color: var(--text-primary);
+}
+.calendar-nav {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--surface);
+  color: var(--primary);
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+}
+.calendar-nav:hover {
+  background: #eef7ff;
+}
+.calendar-weekdays,
+.calendar-days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 5px;
+}
+.calendar-weekdays {
+  margin-bottom: 5px;
+}
+.calendar-weekdays span {
+  color: var(--text-muted);
+  font-size: 11px;
+  text-align: center;
+}
+.calendar-day,
+.calendar-empty {
+  aspect-ratio: 1;
+}
+.calendar-day {
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--text-primary);
+  font: inherit;
+  cursor: pointer;
+}
+.calendar-day.is-weekend {
+  background: #eef7ff;
+  color: var(--primary);
+}
+.calendar-day.is-past {
+  background: #f3f6f8;
+  color: var(--text-muted);
+  cursor: not-allowed;
+}
+.calendar-day.is-selected {
+  background: var(--primary);
+  color: #fff;
+}
+.calendar-day:not(:disabled):hover {
+  background: #dceeff;
+  color: var(--secondary);
+}
+.validation-message {
+  display: block;
+  min-height: 16px;
+  margin-top: 5px;
+  color: var(--error);
+  font-size: 12px;
+}
+.input-invalid {
+  border-color: var(--error) !important;
+}
+
+/* Calendar controls must not inherit the full-size interview form button. */
+.interviews-page .date-toggle,
+.interviews-page .calendar-nav,
+.interviews-page .calendar-day {
+  min-height: 0;
+  margin: 0;
+  font-weight: 400;
+}
+.interviews-page .date-toggle {
+  padding: 0;
+  background: transparent;
+  color: var(--primary);
+}
+.interviews-page .date-toggle:hover {
+  background: #eef7ff;
+}
+.interviews-page .calendar-nav {
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--surface);
+  color: var(--primary);
+}
+.interviews-page .calendar-nav:hover {
+  background: #eef7ff;
+  color: var(--primary);
+}
+.interviews-page .calendar-day {
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--text-primary);
+}
+.interviews-page .calendar-day.is-weekend {
+  background: #eef7ff;
+  color: var(--primary);
+}
+.interviews-page .calendar-day.is-past {
+  background: #f3f6f8;
+  color: var(--text-muted);
+}
+.interviews-page .calendar-day.is-selected {
+  background: var(--primary);
+  color: #fff;
+}
+.field label,
+.form-group label,
+.interviews-page label {
+  color: var(--text-primary);
+}
+.field-help,
+.form-group small,
+.muted,
+.card-heading p {
+  color: var(--text-muted) !important;
+}
+.data-table,
+.recruiter-table {
+  background: var(--surface);
+  border-color: var(--border);
+}
+.data-table th,
+.recruiter-table th {
+  color: var(--text-secondary);
+  background: #f8fafb;
+  border-color: var(--border);
+}
+.data-table td,
+.recruiter-table td {
+  color: var(--text-secondary);
+  border-color: var(--border);
+}
+.status-open,
+.pill-applied {
+  background: #dcfce7;
+  color: #166534;
+  font-weight: 700;
+}
+.status-closed,
+.pill-closed {
+  background: #fee2e2;
+  color: #991b1b;
+  font-weight: 700;
+}
+.status-pending,
+.pill-status {
+  background: #dbeafe;
+  color: #1e3a8a;
+  font-weight: 700;
+}
+.application-status-review {
+  background: #dbeafe;
+  color: #1e3a8a;
+  font-weight: 700;
+}
+.application-status-interviewing {
+  background: #dbeafe;
+  color: #1e3a8a;
+  font-weight: 700;
+}
+.application-status-accepted {
+  background: #dcfce7;
+  color: #166534;
+  font-weight: 700;
+}
+.application-status-rejected {
+  background: #fee2e2;
+  color: #991b1b;
+  font-weight: 700;
+}
+.dashboard-page .row-actions > .btn,
+.dashboard-page .row-actions > form .btn,
+.dashboard-page .row-actions > .pill-applied {
+  min-width: 88px;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+}
+.inline-link:hover {
+  color: var(--primary);
+}
+.application-actions form {
+  align-items: stretch;
+}
+.application-actions .application-status-select,
+.application-actions form .btn {
+  height: 42px;
+}
+.application-actions form .btn {
+  padding-top: 0;
+  padding-bottom: 0;
+}
+.message-trigger {
+  display: block;
+  margin-top: 8px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--primary);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+.message-trigger:hover {
+  color: var(--secondary);
+  text-decoration: underline;
+}
+.message-modal {
+  width: min(560px, calc(100% - 40px));
+  max-height: min(70vh, 560px);
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--text-primary);
+  background: var(--surface);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.2);
+}
+.message-modal::backdrop {
+  background: rgba(29, 34, 38, 0.45);
+}
+.message-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border);
+}
+.message-modal p {
+  max-height: 52vh;
+  margin: 0;
+  padding: 20px;
+  overflow-y: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+.message-modal-close {
+  min-height: 34px;
+  padding: 6px 12px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--surface);
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+.message-modal-close:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+@media (max-width: 720px) {
+  .wrap {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+  .navbar .nav-actions {
+    gap: 6px;
+  }
+  .navbar .nav-actions .btn {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+  .interviews-page main {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+}

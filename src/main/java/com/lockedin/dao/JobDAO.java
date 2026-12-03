@@ -28,7 +28,8 @@ public class JobDAO {
 
         String sql = "SELECT COUNT(*) " +
                 "FROM job_posting " +
-                "WHERE is_open = TRUE";
+                "WHERE is_open = TRUE " +
+                "AND deadline >= CURRENT_DATE";
 
         try (
                 Connection connection = DBConnection.getConnection();
@@ -116,7 +117,8 @@ public class JobDAO {
                 "    ON sj.job_id = jp.job_id AND sj.job_seeker_id = ? " +
                 "LEFT JOIN application a " +
                 "    ON a.job_id = jp.job_id AND a.job_seeker_id = ? " +
-                "WHERE jp.is_open = TRUE ");
+                "WHERE jp.is_open = TRUE " +
+                "AND jp.deadline >= CURRENT_DATE ");
 
         if (!search.isEmpty()) {
             sql.append(

@@ -6,6 +6,7 @@
     List<Map<String,Object>> jobs = (List<Map<String,Object>>) request.getAttribute("recruiterJobs");
     Map<String,Object> edit = (Map<String,Object>) request.getAttribute("editJob");
     String ctx = request.getContextPath();
+    String currentPath = request.getServletPath();
     String today = LocalDate.now().toString();
     String currentType = edit == null ? "Full-time" : String.valueOf(edit.get("job_type"));
 %>
@@ -18,11 +19,12 @@
     <link rel="stylesheet" href="<%=ctx%>/css/home.css?v=4">
     <link rel="stylesheet" href="<%=ctx%>/css/jobs.css?v=4">
     <link rel="stylesheet" href="<%=ctx%>/css/recruiter-jobs.css?v=5">
+    <link rel="stylesheet" href="<%=ctx%>/css/site-ui.css?v=8">
 </head>
 <body class="recruiter-page">
 <nav class="navbar">
     <div class="wrap">
-        <div class="logo">
+        <a class="logo" href="<%=ctx%>/home">
             <span class="logo-mark">
                 <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true">
                     <defs><mask id="recruiter-keyhole-mask"><rect width="24" height="24" fill="#FFFFFF"/><circle cx="12" cy="16.4" r="1.6" fill="#000000"/><path d="M10.9 19.2H13.1L12.6 22C12.6 22.5 11.4 22.5 11.4 22Z" fill="#000000"/></mask></defs>
@@ -31,13 +33,14 @@
                 </svg>
             </span>
             LockedIn
-        </div>
+        </a>
         <div class="nav-actions">
             <a class="btn btn-ghost"
                href="<%=request.getContextPath()%>/interviews">
                 Interviews
             </a>
-            <a class="btn btn-ghost" href="<%=ctx%>/dashboard">Dashboard</a>
+            <a class="btn btn-ghost <%= "/dashboard".equals(currentPath) ? "active-nav" : "" %>" href="<%=ctx%>/dashboard">Dashboard</a>
+            <a class="btn btn-ghost active-nav" href="<%=ctx%>/recruiter-jobs">Manage job postings</a>
             <a class="btn btn-ghost" href="<%=ctx%>/profile">My Profile</a>
             <a class="btn btn-primary" href="<%=ctx%>/logout">Sign out</a>
         </div>
@@ -48,9 +51,7 @@
     <div class="wrap">
         <div class="recruiter-heading">
             <div>
-                <p class="eyebrow">RECRUITER WORKSPACE</p>
                 <h1 class="page-title">Manage job postings</h1>
-                <p class="page-subtitle">Create clear, searchable roles that candidates can act on.</p>
             </div>
         </div>
 
@@ -162,7 +163,7 @@
         </section>
 
         <section class="postings-section">
-            <div class="section-heading-row"><div><p class="eyebrow">YOUR ROLES</p><h2 class="section-title">Your postings</h2></div><span class="posting-count"><%=jobs == null ? 0 : jobs.size()%></span></div>
+            <div class="section-heading-row"><div><h2 class="section-title">Your postings</h2></div><span class="posting-count"><%=jobs == null ? 0 : jobs.size()%></span></div>
             <% if(jobs == null || jobs.isEmpty()){ %>
                 <div class="empty-postings"><p>You have not posted any jobs yet.</p><p class="muted">Your published roles will appear here.</p></div>
             <% } else { %>
@@ -187,7 +188,7 @@
         </section>
     </div>
 </main>
-<footer><div class="wrap"><p>© 2026 LockedIn. A student project — CS157A Team 5.</p></div></footer>
+<footer><p>© 2026 LockedIn.</p></footer>
 <script src="<%=ctx%>/js/recruiter-jobs.js?v=5"></script>
 </body>
 </html>

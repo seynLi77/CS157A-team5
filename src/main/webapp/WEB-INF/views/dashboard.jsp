@@ -25,6 +25,7 @@
     List<Map<String, Object>> recruiterApplications =
             (List<Map<String, Object>>) request.getAttribute("recruiterApplications");
     Object selectedJobId = request.getAttribute("selectedJobId");
+    String currentPath = request.getServletPath();
 
     String ctx = request.getContextPath();
 %>
@@ -42,37 +43,13 @@
 
     <link rel="stylesheet"
           href="<%= request.getContextPath() %>/css/home.css">
-
     <link rel="stylesheet"
           href="<%= request.getContextPath() %>/css/jobs.css?v=6">
 
+    <link rel="stylesheet"
+          href="<%= request.getContextPath() %>/css/site-ui.css?v=8">
+
     <style>
-        .dashboard-tabs {
-            display: flex;
-            gap: 0.5rem;
-            margin: 1.5rem 0 1rem;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.14);
-        }
-
-        .dashboard-tab {
-            border: 0;
-            border-bottom: 3px solid transparent;
-            background: transparent;
-            color: rgba(255, 255, 255, 0.62);
-            cursor: pointer;
-            font: inherit;
-            padding: 0.8rem 1rem;
-        }
-
-        .dashboard-tab.active {
-            border-bottom-color: #0A66C2;
-            color: #ffffff;
-        }
-
-        .dashboard-tab-panel[hidden] {
-            display: none;
-        }
-
         /* Recruiter controls use the same field treatment as recruiter-jobs.jsp. */
         .recruiter-dashboard-page .dashboard-job-picker {
             display: grid;
@@ -114,13 +91,13 @@
     </style>
 </head>
 
-<body>
+<body class="dashboard-page">
 
 <nav class="navbar">
 
     <div class="wrap">
 
-        <div class="logo">
+        <a class="logo" href="<%= request.getContextPath() %>/home">
 
             <span class="logo-mark">
 
@@ -170,33 +147,45 @@
 
             LockedIn
 
-        </div>
+        </a>
 
 
         <div class="nav-actions">
             <% if (!"recruiter".equals(userRole)) { %>
-                <a class="btn btn-ghost"
+                <a class="btn btn-ghost <%= "/interviews".equals(currentPath) ? "active-nav" : "" %>"
                    href="<%=request.getContextPath()%>/interviews">
                     Interviews
+                </a>
+                <a class="btn btn-ghost active-nav"
+                   href="<%=request.getContextPath()%>/dashboard">
+                    Dashboard
                 </a>
             <% } %>
 
             <% if (savedJobs != null) { %>
             <a href="<%= request.getContextPath() %>/jobs"
-               class="btn btn-ghost">
+               class="btn btn-ghost <%= "/jobs".equals(currentPath) ? "active-nav" : "" %>">
                 Browse jobs
             </a>
             <% } %>
 
             <% if ("recruiter".equals(userRole)) { %>
+            <a href="<%= request.getContextPath() %>/interviews"
+               class="btn btn-ghost <%= "/interviews".equals(currentPath) ? "active-nav" : "" %>">
+                Interviews
+            </a>
+            <a href="<%= request.getContextPath() %>/dashboard"
+               class="btn btn-ghost active-nav">
+                Dashboard
+            </a>
             <a href="<%= request.getContextPath() %>/recruiter-jobs"
-               class="btn btn-ghost">
+               class="btn btn-ghost <%= "/recruiter-jobs".equals(currentPath) ? "active-nav" : "" %>">
                 Manage job postings
             </a>
             <% } %>
 
             <a href="<%= request.getContextPath() %>/profile"
-               class="btn btn-ghost">
+               class="btn btn-ghost <%= "/profile".equals(currentPath) ? "active-nav" : "" %>">
                 My Profile
             </a>
 
@@ -214,7 +203,7 @@
 
 <% if ("recruiter".equals(userRole)) { %>
 
-<main class="page recruiter-dashboard-page">
+<main class="page dashboard-page recruiter-dashboard-page">
     <div class="wrap">
         <h1 class="page-title">
             <%= firstName == null || firstName.trim().isEmpty()
@@ -274,7 +263,11 @@
                         <% for (Map<String, Object> recruiterApplication : recruiterApplications) {
                                String applicationStatus = (String) recruiterApplication.get("status");
                                String displayedStatus = "Submitted".equals(applicationStatus)
+                                       || "Waitlisted".equals(applicationStatus)
                                        ? "Under Review" : applicationStatus;
+                               String statusClass = "Rejected".equals(displayedStatus)
+                                       ? "application-status-rejected"
+                                           : "application-status-review";
                         %>
                             <tr>
                                 <td>
@@ -286,20 +279,27 @@
                                 </td>
                                 <td>
                                     <%= HtmlUtil.escape(recruiterApplication.get("email")) %>
-                                    <% if (recruiterApplication.get("resume_link") != null
-                                            && !String.valueOf(recruiterApplication.get("resume_link")).trim().isEmpty()) { %>
-                                        <br><a class="inline-link" href="<%= ctx %>/resume?application_id=<%= recruiterApplication.get("application_id") %>">Resume</a>
+                                    <% String resumeLink = recruiterApplication.get("resume_link") == null
+                                            ? ""
+                                            : String.valueOf(recruiterApplication.get("resume_link")).trim(); %>
+                                    <% if (!resumeLink.isEmpty()) { %>
+                                        <br><a class="btn btn-ghost btn-small resume-link"
+                                               href="<%= HtmlUtil.escape(resumeLink) %>"
+                                               target="_blank" rel="noopener">Resume</a>
+                                    <% } else { %>
+                                        <br><span class="btn btn-ghost btn-small resume-link is-disabled">Resume</span>
                                     <% } %>
                                 </td>
                                 <td><%= HtmlUtil.escape(recruiterApplication.get("location")) %></td>
                                 <td>
-                                    <span class="pill pill-status"><%= HtmlUtil.escape(displayedStatus) %></span>
+                                    <span class="pill application-status-pill <%=statusClass%>"><%= HtmlUtil.escape(displayedStatus) %></span>
                                     <% if (recruiterApplication.get("message") != null
                                             && !String.valueOf(recruiterApplication.get("message")).trim().isEmpty()) { %>
-                                        <details class="application-message">
-                                            <summary>View message</summary>
+                                        <button type="button" class="message-trigger" data-message-target="application-message-<%=recruiterApplication.get("application_id")%>">View message</button>
+                                        <dialog id="application-message-<%=recruiterApplication.get("application_id")%>" class="message-modal">
+                                            <div class="message-modal-header"><strong>Applicant message</strong><button type="button" class="message-modal-close" data-close-message>Close</button></div>
                                             <p><%= HtmlUtil.escape(recruiterApplication.get("message")) %></p>
-                                        </details>
+                                        </dialog>
                                     <% } %>
                                 </td>
                                 <td class="application-actions">
@@ -309,7 +309,6 @@
                                         <select name="status" class="application-status-select" aria-label="Application status">
                                             <option value="Under Review" <%= "Under Review".equals(displayedStatus) ? "selected" : "" %>>Under Review</option>
                                             <option value="Rejected" <%= "Rejected".equals(displayedStatus) ? "selected" : "" %>>Rejected</option>
-                                            <option value="Waitlisted" <%= "Waitlisted".equals(displayedStatus) ? "selected" : "" %>>Waitlisted</option>
                                         </select>
                                         <button class="btn btn-ghost btn-small" type="submit">Update</button>
                                     </form>
@@ -332,7 +331,7 @@
 
 <% } else if (savedJobs != null) { %>
 
-<main class="page">
+<main class="page dashboard-page">
 
     <div class="wrap">
 
@@ -354,27 +353,7 @@
             </div>
         <% } %>
 
-        <div class="dashboard-tabs" role="tablist" aria-label="Dashboard sections">
-            <button type="button"
-                    class="dashboard-tab active"
-                    role="tab"
-                    aria-selected="true"
-                    aria-controls="saved-jobs-panel"
-                    onclick="showDashboardTab('saved-jobs-panel', this)">
-                Saved jobs
-            </button>
-
-            <button type="button"
-                    class="dashboard-tab"
-                    role="tab"
-                    aria-selected="false"
-                    aria-controls="applications-panel"
-                    onclick="showDashboardTab('applications-panel', this)">
-                Your applications
-            </button>
-        </div>
-
-        <section id="saved-jobs-panel" class="dashboard-tab-panel" role="tabpanel">
+        <section>
 
         <h2 class="section-title">Saved jobs</h2>
 
@@ -482,10 +461,7 @@
 
         </section>
 
-        <section id="applications-panel"
-                 class="dashboard-tab-panel"
-                 role="tabpanel"
-                 hidden>
+        <section>
 
         <h2 class="section-title">Your applications</h2>
 
@@ -521,6 +497,14 @@
                    Object interviewTime = app.get("interview_time");
                    Object interviewLocation = app.get("interview_location");
                    Object interviewStatus = app.get("interview_status");
+                   String statusText = String.valueOf(displayStatus);
+                   String statusClass = "Accepted".equalsIgnoreCase(statusText)
+                           ? "application-status-accepted"
+                           : "Rejected".equalsIgnoreCase(statusText)
+                               ? "application-status-rejected"
+                               : "Interviewing".equalsIgnoreCase(statusText)
+                                   ? "application-status-interviewing"
+                                   : "application-status-review";
             %>
                 <tr>
                     <td><strong><%= HtmlUtil.escape(app.get("job_name")) %></strong></td>
@@ -528,7 +512,7 @@
                     <td><%= HtmlUtil.escape(app.get("job_location")) %></td>
                     <td><%= app.get("salary") == null ? "—" : app.get("salary") %></td>
                     <td><%= submissionDate == null ? "—" : submissionDate %></td>
-                    <td><span class="pill pill-status"><%= HtmlUtil.escape(displayStatus) %></span></td>
+                    <td><span class="pill pill-status <%= statusClass %>"><%= HtmlUtil.escape(displayStatus) %></span></td>
                     <td><%= interviewDate == null ? "—" : interviewDate %></td>
                     <td><%= interviewTime == null ? "—" : interviewTime %></td>
                     <td><%= interviewLocation == null ? "—" : HtmlUtil.escape(interviewLocation) %></td>
@@ -648,21 +632,8 @@
 
 <% } %>
 
-<script>
-    function showDashboardTab(panelId, selectedTab) {
-        document.querySelectorAll('.dashboard-tab-panel').forEach(function (panel) {
-            panel.hidden = panel.id !== panelId;
-        });
-
-        document.querySelectorAll('.dashboard-tab').forEach(function (tab) {
-            var isSelected = tab === selectedTab;
-            tab.classList.toggle('active', isSelected);
-            tab.setAttribute('aria-selected', isSelected ? 'true' : 'false');
-        });
-    }
-</script>
-
 <script src="<%= request.getContextPath() %>/js/home.js"></script>
+<script src="<%= request.getContextPath() %>/js/dashboard.js?v=1"></script>
 
 
 <footer>
@@ -671,7 +642,6 @@
 
         <p>
             © 2026 LockedIn.
-            A student project — CS157A Team 5.
         </p>
 
     </div>
