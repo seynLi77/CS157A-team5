@@ -72,7 +72,8 @@ public class DashboardDAO {
             int recruiterId, int jobId) throws SQLException {
 
         String sql =
-                "SELECT a.application_id, a.status, a.resume_link, " +
+                "SELECT a.application_id, a.status, " +
+                "COALESCE(NULLIF(a.resume_link, ''), js.resume_link) AS resume_link, " +
                 "a.message, a.submission_date, a.last_updated, " +
                 "u.first_name, u.last_name, u.email, js.location, " +
                 "jp.job_name " +
