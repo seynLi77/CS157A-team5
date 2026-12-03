@@ -228,7 +228,7 @@
                                 <input type="hidden" name="token" value="<%=HtmlUtil.escape(session.getAttribute("interviewToken"))%>">
                                 <input type="hidden" name="action" value="respond">
                                 <input type="hidden" name="interview_id" value="<%=HtmlUtil.escape(i.get("interview_id"))%>">
-                                <button class="btn btn-primary" name="status" value="Accepted">Accept</button>
+                                <button class="btn btn-primary" name="status" value="Scheduled">Accept</button>
                                 <button class="btn btn-danger" name="status" value="Declined">Decline</button>
                             </form>
                         <% } %>

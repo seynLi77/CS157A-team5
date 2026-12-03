@@ -101,6 +101,9 @@ CREATE TABLE IF NOT EXISTS application (
     message TEXT,
     submission_date DATE NOT NULL,
     last_updated DATE NOT NULL,
+    CONSTRAINT chk_application_status CHECK (
+        status IN ('Submitted', 'Interview', 'Accepted', 'Rejected')
+    ),
     CONSTRAINT uq_application_seeker_job UNIQUE (job_seeker_id, job_id),
     FOREIGN KEY (job_seeker_id) REFERENCES job_seeker (user_id) ON DELETE CASCADE,
     FOREIGN KEY (job_id) REFERENCES job_posting (job_id) ON DELETE CASCADE
@@ -128,6 +131,9 @@ CREATE TABLE IF NOT EXISTS interview (
     location VARCHAR(150) NOT NULL,
     message TEXT,
     status VARCHAR(50) NOT NULL,
+    CONSTRAINT chk_interview_status CHECK (
+        status IN ('Pending', 'Scheduled', 'Declined', 'Completed', 'Cancelled')
+    ),
     FOREIGN KEY (application_id) REFERENCES application (application_id) ON DELETE CASCADE,
     FOREIGN KEY (recruiter_id) REFERENCES recruiter (user_id) ON DELETE CASCADE
 ) ENGINE = InnoDB;
@@ -779,7 +785,7 @@ VALUES (
         5002,
         102,
         1002,
-        'Under Review',
+        'Interview',
         '2026-09-12',
         '2026-09-14'
     ),
@@ -819,7 +825,7 @@ VALUES (
         5007,
         107,
         1007,
-        'Under Review',
+        'Interview',
         '2026-09-17',
         '2026-09-19'
     ),
@@ -846,6 +852,38 @@ VALUES (
         'Rejected',
         '2026-09-20',
         '2026-09-29'
+    ),
+    (
+        5011,
+        101,
+        1002,
+        'Interview',
+        '2026-12-01',
+        '2026-12-02'
+    ),
+    (
+        5012,
+        101,
+        1003,
+        'Accepted',
+        '2026-12-01',
+        '2026-12-02'
+    ),
+    (
+        5013,
+        101,
+        1004,
+        'Rejected',
+        '2026-12-01',
+        '2026-12-03'
+    ),
+    (
+        5014,
+        101,
+        1005,
+        'Submitted',
+        '2026-12-02',
+        '2026-12-02'
     );
 
 -- =========================
@@ -987,4 +1025,22 @@ VALUES (
         '12:00:00',
         'Zoom',
         'Cancelled'
+    ),
+    (
+        7011,
+        5011,
+        2,
+        '2026-12-08',
+        '10:00:00',
+        'Zoom',
+        'Scheduled'
+    ),
+    (
+        7012,
+        5012,
+        3,
+        '2026-12-09',
+        '14:00:00',
+        'Zoom',
+        'Completed'
     );
