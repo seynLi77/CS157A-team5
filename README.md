@@ -214,26 +214,6 @@ The sample database includes the following accounts:
 | Job seeker | `emma.anderson@example.com` | `DemoPass_101` |
 | Job seeker | `mia.jackson@example.com` | `DemoPass_103` |
 
-## Database Status Values
-
-Application statuses:
-
-```text
-Submitted
-Interview
-Accepted
-Rejected
-```
-
-Interview statuses:
-
-```text
-Pending
-Scheduled
-Declined
-Completed
-Cancelled
-```
 
 ## Dependencies
 
